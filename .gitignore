@@ -7,3 +7,6 @@ ref/
 skills-lock.json
 tools/*.geojson
 .DS_Store
+
+# симлинка на локальный Telegram — на сервере недоступна
+pik/telegram-cloud-photo-size-*
