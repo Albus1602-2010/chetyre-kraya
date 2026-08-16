@@ -1,0 +1,9 @@
+# внутренние документы проекта — не публиковать
+ref/
+
+# служебное
+.claude/
+.agents/
+skills-lock.json
+tools/*.geojson
+.DS_Store

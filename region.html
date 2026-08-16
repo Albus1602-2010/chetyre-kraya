@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Округ — От края до края</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="top__mark" href="index.html">От края до края</a>
+  <nav class="top__nav">
+    <a href="index.html#about">Ресторан</a>
+    <a href="index.html#atlas" aria-current="page">Округа</a>
+    <a href="menu.html">Меню</a>
+    <a href="holidays.html">Праздники</a>
+  </nav>
+  <a class="btn btn--brass" href="index.html#booking">Забронировать стол</a>
+</header>
+
+<main class="region">
+  <!-- карта остаётся на странице: соседний округ или главная -->
+  <aside class="region__aside">
+    <a class="region__back" href="index.html">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      На главную
+    </a>
+    <svg id="regionMap"></svg>
+    <nav class="region__switch" id="regionSwitch"></nav>
+  </aside>
+
+  <div class="region__body">
+    <p class="region__where" id="rWhere"></p>
+    <h1 class="region__title" id="rTitle"></h1>
+    <p class="region__lead" id="rLead"></p>
+
+    <section class="block">
+      <h2>Кухня округа</h2>
+      <div class="prose" id="rStory"></div>
+      <div class="hall">
+        <b>Зона в зале</b>
+        <p id="rHall"></p>
+      </div>
+    </section>
+
+    <section class="block" id="menu">
+      <h2>Меню округа</h2>
+      <div class="courses" id="rCourses"></div>
+      <p class="muted" style="margin-top:22px;font-size:14.5px">
+        Четыре блюда округа складываются в полное застолье.
+        <a href="menu.html" style="color:var(--brass)">Всё меню на 16 позиций</a>
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Другие округа</h2>
+      <nav class="region__switch" id="rNext" style="justify-content:flex-start"></nav>
+    </section>
+
+    <div style="height:clamp(40px,7vh,90px)"></div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="rail">
+    <div class="foot__grid">
+      <div>
+        <div class="foot__mark">От края до края</div>
+        <p class="foot__slogan">Ресторан современной русской кухни. Традиции на тарелке.</p>
+      </div>
+      <div>
+        <h3>Округа</h3>
+        <ul id="footZones"></ul>
+      </div>
+      <div>
+        <h3>Гостям</h3>
+        <ul>
+          <li><a href="menu.html">Меню</a></li>
+          <li><a href="holidays.html">Праздники</a></li>
+          <li><a href="holidays.html#masterclass">Мастер-классы</a></li>
+          <li><a href="holidays.html#passport">Паспорт путешественника</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Контакты</h3>
+        <ul>
+          <li><span class="faint">Адрес: уточняется</span></li>
+          <li><span class="faint">Телефон: уточняется</span></li>
+          <li><span class="faint">Часы работы: уточняются</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bar">
+      <span>© 2026 От края до края</span>
+      <span>Раздел в разработке: бронирование, контакты, версии на 4 языках</span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/ru-map.js"></script>
+<script src="data/regions.js"></script>
+<script src="js/map.js"></script>
+<script src="js/site.js"></script>
+<script src="js/region.js"></script>
+</body>
+</html>
