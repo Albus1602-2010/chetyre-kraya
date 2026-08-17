@@ -150,7 +150,7 @@
     };
   };
 
-  // ?r=<zone> для страницы округа
+  // ?r=<zone> для страницы региона
   window.currentZoneId = function () {
     const q = new URLSearchParams(location.search).get('r');
     return (q && REGION_BY_ID[q]) ? q : REGIONS[0].id;

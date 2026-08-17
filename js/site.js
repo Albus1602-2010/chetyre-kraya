@@ -11,7 +11,7 @@ if (header) {
   ).observe(sentinel);
 }
 
-// список округов в подвале — один источник правды на все страницы
+// список регионов в подвале — один источник правды на все страницы
 const footZones = document.getElementById('footZones');
 if (footZones) {
   footZones.innerHTML = REGIONS

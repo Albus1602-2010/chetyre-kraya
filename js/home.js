@@ -1,6 +1,6 @@
 /*
- * Главная: карта-фон в первом экране и карта округов.
- * Плашка появляется при наведении на округ или на строку списка и пропадает,
+ * Главная: карта-фон в первом экране и карта регионов.
+ * Плашка появляется при наведении на регион или на строку списка и пропадает,
  * когда курсор уходит. Ничего не переключается само.
  */
 
@@ -14,7 +14,7 @@ if (atlasSvg) {
   const beaconText = beacon.querySelector('p');
   const list = document.getElementById('zoneList');
 
-  // список округов рядом с картой
+  // список регионов рядом с картой
   const links = {};
   for (const region of REGIONS) {
     const a = document.createElement('a');
@@ -35,7 +35,7 @@ if (atlasSvg) {
     onSelect(zone) { location.href = 'region.html?r=' + zone; }
   });
 
-  map.drawRouteTo(ROUTE.length - 1, 0);   // линия между округами просто стоит на месте
+  map.drawRouteTo(ROUTE.length - 1, 0);   // линия между регионами просто стоит на месте
 
   function hideSoon() {
     clearTimeout(fade);

@@ -1,4 +1,4 @@
-// Вся карта блюд: четыре округа по четыре позиции.
+// Вся карта блюд: четыре региона по четыре позиции.
 
 const arrow = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -7,7 +7,7 @@ document.getElementById('menuZones').innerHTML = REGIONS.map((r) => `
     <div class="rail">
       <div class="menu-zone__head">
         <h2>${r.name}</h2>
-        <a href="region.html?r=${r.id}">О кухне округа ${arrow}</a>
+        <a href="region.html?r=${r.id}">О кухне региона ${arrow}</a>
       </div>
       <p class="menu-zone__note">${r.lead}</p>
       <div class="courses">

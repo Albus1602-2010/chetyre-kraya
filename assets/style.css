@@ -1,6 +1,6 @@
 @import url('../fonts/fonts.css');
 
-/* «От края до края» — ресторан национальных кухонь России.
+/* «Четыре Края» — ресторан национальных кухонь России.
    Тихая роскошь: тёмный хвойный фон, тёплый лён, латунный акцент. */
 
 :root {
@@ -171,6 +171,25 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
 }
 .figure span { display: block; margin-top: 8px; font-size: 13px; color: var(--ink-2); max-width: 22ch; }
 
+/* ——— два режима работы ——— */
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.mode { background: var(--bg); padding: clamp(26px, 3vw, 40px); display: flex; flex-direction: column; }
+.mode__when { margin: 0 0 14px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+.mode h3 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -0.02em; }
+.mode__lead { margin: 14px 0 0; color: var(--ink-2); font-size: 15px; }
+.mode__list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 9px; }
+.mode__list li { position: relative; padding-left: 18px; font-size: 14.5px; color: var(--ink-2); }
+.mode__list li::before {
+  content: ''; position: absolute; left: 0; top: 9px;
+  width: 5px; height: 5px; background: var(--brass); opacity: 0.7;
+}
+.mode__price { margin: auto 0 0; padding-top: 28px; display: flex; align-items: baseline; gap: 10px; }
+.mode__price b {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 40px);
+  line-height: 1; color: var(--brass); letter-spacing: -0.02em;
+}
+.mode__price span { font-size: 13px; color: var(--ink-3); }
+
 /* ——— карта ——— */
 .atlas { position: relative; overflow: hidden; }
 .atlas__grid {
@@ -263,10 +282,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
   100% { opacity: 0; transform: scale(1.15); }
 }
 
-/* мягкая смена округов: карта стоит на месте, меняется только текст справа */
+/* мягкая смена регионов: карта стоит на месте, меняется только текст справа */
 @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } }
 
-/* ——— страница округа ——— */
+/* ——— страница региона ——— */
 .region { display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); position: relative; }
 .region::before {
   content: ''; position: absolute; inset: 0 auto 0 0; width: 44%;
@@ -400,6 +419,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
   .split, .setmeal, .offer, .page-head { grid-template-columns: 1fr; }
   .page-head { align-items: start; gap: 18px; }
   .pillars { grid-template-columns: 1fr; }
+  .modes { grid-template-columns: 1fr; }
   .atlas__grid { grid-template-columns: 1fr; }
   .atlas__aside { order: -1; }
   .region { grid-template-columns: 1fr; }

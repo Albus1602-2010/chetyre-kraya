@@ -1,7 +1,7 @@
 const id = currentZoneId();
 const region = REGION_BY_ID[id];
 
-document.title = region.name + ' — От края до края';
+document.title = region.name + ' — Четыре Края';
 document.getElementById('rWhere').textContent = region.subtitle;
 document.getElementById('rTitle').textContent = region.name;
 document.getElementById('rLead').textContent = region.lead;
@@ -39,7 +39,7 @@ const map = buildRussiaMap(document.getElementById('regionMap'), {
 map.setSelected(id);
 map.drawRouteTo(ROUTE.length - 1, 0);
 
-// уход на соседний округ: текст плавно гаснет, карта остаётся на месте
+// уход на соседний регион: текст плавно гаснет, карта остаётся на месте
 const body = document.querySelector('.region__body');
 
 function goTo(zone) {
