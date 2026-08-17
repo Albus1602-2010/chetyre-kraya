@@ -8,6 +8,9 @@ document.getElementById('rLead').textContent = region.lead;
 document.getElementById('rHall').textContent = region.hall;
 document.getElementById('rStory').innerHTML = region.story.map((p) => `<p>${p}</p>`).join('');
 
+// в КБЖУ дробная часть пишется через запятую
+const num = (n) => n.toLocaleString('ru-RU');
+
 document.getElementById('rCourses').innerHTML = region.dishes.map((d) => `
   <article class="course">
     <span class="course__kind">${d.kind}</span>
@@ -16,9 +19,9 @@ document.getElementById('rCourses').innerHTML = region.dishes.map((d) => `
       <p class="course__en">${d.nameEn}</p>
       ${d.photo ? `<img class="course__photo" src="${d.photo}" alt="${d.name}" loading="lazy" width="120" height="120">` : ''}
       <p class="course__serving">${d.serving}</p>
-      <p class="course__kbju">${d.kbju.kcal} ккал · белки ${d.kbju.p} г · жиры ${d.kbju.f} г · углеводы ${d.kbju.c} г</p>
+      <p class="course__kbju">${num(d.kbju.kcal)} ккал · белки ${num(d.kbju.p)} г · жиры ${num(d.kbju.f)} г · углеводы ${num(d.kbju.c)} г</p>
     </div>
-    <p class="course__price"><b>${d.price.toLocaleString('ru-RU')} ₽</b><span>${d.weight}</span></p>
+    <p class="course__price"><b>${num(d.price)} ₽</b><span>${d.weight}</span></p>
   </article>`).join('');
 
 const switchHtml = REGIONS
